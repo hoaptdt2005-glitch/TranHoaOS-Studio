@@ -1,0 +1,15 @@
+# Build outputs & large media
+*.exe
+*.dll
+*.zip
+*.mp4
+*.webm
+*.mkv
+*.bmp
+*.part
+*.log
+*.ini
+__pycache__/
+bin/
+obj/
+backups/

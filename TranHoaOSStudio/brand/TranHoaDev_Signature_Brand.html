@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TranHoaDev — Signature Animated Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #0D192B 0%, #05080F 55%, #020306 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    user-select: none;
+  }
+
+  /* Ambient volumetric light */
+  .aura {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 224, 255, 0.20) 0%, rgba(79, 70, 229, 0.08) 45%, transparent 72%);
+    filter: blur(42px);
+    animation: auraPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes auraPulse {
+    0%   { transform: scale(0.92); opacity: 0.72; }
+    100% { transform: scale(1.08); opacity: 1.0; }
+  }
+
+  .stage {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  /* Emblem container */
+  .mark-box {
+    position: relative; width: 280px; height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 20px 44px rgba(0, 180, 255, 0.26));
+  }
+
+  /* Shockwave ring on impact */
+  .shockwave {
+    position: absolute; width: 160px; height: 160px; border-radius: 50%;
+    border: 1.5px solid rgba(0, 234, 255, 0.65);
+    opacity: 0;
+    animation: ringExpand 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+  }
+  @keyframes ringExpand {
+    0%   { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
+
+  /* SVG Stroke Trace -> Solid Metallic Reveal */
+  .trace-path {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: drawStroke 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards,
+               fadeStroke 0.5s ease 1.15s forwards;
+  }
+  @keyframes drawStroke {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes fadeStroke {
+    to { stroke-opacity: 0.25; }
+  }
+
+  .blade-left {
+    opacity: 0; transform-origin: center;
+    animation: snapLeft 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+  }
+  .blade-right {
+    opacity: 0; transform-origin: center;
+    animation: snapRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+  }
+  .blade-core {
+    opacity: 0; transform-origin: center;
+    animation: popCore 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.18s forwards;
+  }
+  @keyframes snapLeft {
+    0%   { opacity: 0; transform: translate(-18px, -10px) scale(0.94); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  }
+  @keyframes snapRight {
+    0%   { opacity: 0; transform: translate(18px, 10px) scale(0.94); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  }
+  @keyframes popCore {
+    0%   { opacity: 0; transform: scale(0.4); }
+    70%  { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Continuous specular sheen sweep across emblem */
+  .sheen-sweep {
+    animation: sheenMove 3.4s cubic-bezier(0.4, 0, 0.2, 1) 1.6s infinite;
+  }
+  @keyframes sheenMove {
+    0%   { transform: translateX(-340px); }
+    45%  { transform: translateX(340px); }
+    100% { transform: translateX(340px); }
+  }
+
+  /* Luxury Architectural Wordmark Reveal (Weight Contrast: Light 300 + ExtraBold 800) */
+  .wordmark {
+    margin-top: 26px;
+    display: flex; align-items: baseline; gap: 4px;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-size: 52px; line-height: 1;
+    letter-spacing: 18px; opacity: 0;
+    animation: wordReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
+  }
+  @keyframes wordReveal {
+    0%   { opacity: 0; letter-spacing: 22px; transform: translateY(14px); filter: blur(6px); }
+    100% { opacity: 1; letter-spacing: 9px;  transform: translateY(0);    filter: blur(0); }
+  }
+  .w-white {
+    font-weight: 300;
+    background: linear-gradient(180deg, #FFFFFF 0%, #D5E2F0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .w-cyan {
+    font-weight: 800;
+    background: linear-gradient(135deg, #7CF6FF 0%, #00C2FF 48%, #4F46E5 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0, 194, 255, 0.38));
+  }
+
+  /* Precision underline + tagline */
+  .hairline {
+    margin: 18px 0 14px; width: 0; height: 1.5px;
+    background: linear-gradient(90deg, transparent, #00E5FF, #6366F1, transparent);
+    animation: lineGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.85s forwards;
+  }
+  @keyframes lineGrow { to { width: 320px; } }
+
+  .tagline {
+    font-size: 13px; font-weight: 500; letter-spacing: 7.5px;
+    color: rgba(168, 196, 224, 0.78); text-transform: uppercase;
+    opacity: 0;
+    animation: tagFade 0.8s ease 2.1s forwards;
+  }
+  @keyframes tagFade {
+    0%   { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .replay-hint {
+    position: fixed; bottom: 22px; right: 28px;
+    font-size: 12px; letter-spacing: 2px; color: rgba(140, 175, 210, 0.48);
+    cursor: pointer;
+  }
+  .replay-hint:hover { color: #00E5FF; }
+
+  body.static-mode * { animation: none !important; }
+  body.static-mode .blade-left,
+  body.static-mode .blade-right,
+  body.static-mode .blade-core,
+  body.static-mode .tagline { opacity: 1 !important; transform: none !important; }
+  body.static-mode .wordmark { opacity: 1 !important; letter-spacing: 9px !important; transform: none !important; filter: none !important; }
+  body.static-mode .hairline { width: 320px !important; }
+  body.static-mode .trace-path { stroke-dashoffset: 0 !important; stroke-opacity: 0.25 !important; }
+  body.static-mode .replay-hint { display: none !important; }
+</style>
+<script>
+  if (location.search.indexOf('static=1') !== -1) {
+    document.addEventListener('DOMContentLoaded', function() { document.body.classList.add('static-mode'); });
+  }
+</script>
+</head>
+<body>
+  <div class="aura"></div>
+  <div class="stage">
+    <div class="mark-box">
+      <div class="shockwave"></div>
+      <svg viewBox="0 0 280 280" width="264" height="264" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Luxury Titanium-to-Cyan Plane Gradients -->
+          <linearGradient id="gLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="48%" stop-color="#9BEFFF"/>
+            <stop offset="100%" stop-color="#0099FF"/>
+          </linearGradient>
+          <linearGradient id="gRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00E5FF"/>
+            <stop offset="55%" stop-color="#0A84FF"/>
+            <stop offset="100%" stop-color="#4F46E5"/>
+          </linearGradient>
+          <linearGradient id="gCore" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#00F5D4"/>
+          </linearGradient>
+          <linearGradient id="gSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="markClip">
+            <!-- Combined abstract folded twin-blade prism T/H silhouette -->
+            <path d="M 38 72 L 154 44 L 134 86 L 94 96 L 94 218 L 58 194 L 58 104 L 38 109 Z"/>
+            <path d="M 184 56 L 222 80 L 222 208 L 126 236 L 146 194 L 184 184 Z"/>
+            <polygon points="108,128 172,112 172,152 108,168"/>
+          </clipPath>
+        </defs>
+
+        <!-- Outer precision geometric diamond orbit (subtle frame) -->
+        <polygon points="140,14 256,80 256,200 140,266 24,200 24,80"
+                 fill="rgba(8,15,28,0.55)" stroke="rgba(0,229,255,0.22)" stroke-width="1.2"/>
+
+        <!-- Laser trace paths (Act 1) -->
+        <path class="trace-path" d="M 38 72 L 154 44 L 134 86 L 94 96 L 94 218 L 58 194 L 58 104 L 38 109 Z"
+              fill="none" stroke="#00E5FF" stroke-width="2"/>
+        <path class="trace-path" d="M 184 56 L 222 80 L 222 208 L 126 236 L 146 194 L 184 184 Z"
+              fill="none" stroke="#6366F1" stroke-width="2"/>
+
+        <!-- 3-Plane Folded Geometric Prism Mark (Negative-space T + H) -->
+        <g class="blade-left">
+          <path d="M 38 72 L 154 44 L 134 86 L 94 96 L 94 218 L 58 194 L 58 104 L 38 109 Z" fill="url(#gLeft)"/>
+        </g>
+        <g class="blade-right">
+          <path d="M 184 56 L 222 80 L 222 208 L 126 236 L 146 194 L 184 184 Z" fill="url(#gRight)"/>
+        </g>
+        <g class="blade-core">
+          <!-- Center kinetic bridge shard -->
+          <polygon points="108,128 172,112 172,152 108,168" fill="url(#gCore)"/>
+        </g>
+
+        <!-- Animated specular light sweep clipped cleanly to the blades -->
+        <g clip-path="url(#markClip)">
+          <rect class="sheen-sweep" x="-120" y="0" width="90" height="280" transform="skewX(-24)" fill="url(#gSheen)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <span class="w-white">TRANHOA</span><span class="w-cyan">DEV</span>
+    </div>
+    <div class="hairline"></div>
+    <div class="tagline">ARCHITECT &bull; REVERSE &bull; STUDIO</div>
+  </div>
+
+  <div class="replay-hint" onclick="location.reload()">CLICK TO REPLAY ANIMATION ↻</div>
+</body>
+</html>
